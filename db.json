@@ -1,0 +1,121 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "name": "Demo User",
+      "email": "demo@smartbite.com",
+      "password": "123456",
+      "phone": "9876543210"
+    },
+    {
+      "name": "sarvesh",
+      "phone": "8667084854",
+      "email": "sarvesh@gmail.com",
+      "password": "654321",
+      "id": "ubyjxOI1wWk"
+    },
+    {
+      "name": "asish",
+      "phone": "6380704756",
+      "email": "sarveshns.23msc@kongu.edu",
+      "password": "Asish&123",
+      "id": "nAE61-3wyKw"
+    }
+  ],
+  "menu": [
+    {
+      "id": "1",
+      "name": "Chicken Dum Biryani",
+      "category": "Biryani",
+      "type": "Non-Veg",
+      "price": 299,
+      "description": "Aromatic basmati rice cooked with tender chicken, boiled egg, and spices.",
+      "image": "briyani.jpg"
+    },
+    {
+      "id": "2",
+      "name": "Paneer Tikka Biryani",
+      "category": "Biryani",
+      "type": "Veg",
+      "price": 249,
+      "description": "Grilled paneer cubes layered with saffron rice, mint, and fried onions.",
+      "image": "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "3",
+      "name": "Mutton Biryani",
+      "category": "Biryani",
+      "type": "Non-Veg",
+      "price": 389,
+      "description": "Slow-cooked spicy mutton mixed with flavorful Hyderabadi dum rice.",
+      "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "4",
+      "name": "Chicken 65",
+      "category": "Starters",
+      "type": "Non-Veg",
+      "price": 219,
+      "description": "Crispy deep-fried chicken bites tossed with curry leaves and chili.",
+      "image": "https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "5",
+      "name": "Paneer Tikka",
+      "category": "Starters",
+      "type": "Veg",
+      "price": 199,
+      "description": "Soft cottage cheese roasted with capsicum, onion, and tandoori spices.",
+      "image": "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "6",
+      "name": "Butter Chicken",
+      "category": "Main Course",
+      "type": "Non-Veg",
+      "price": 289,
+      "description": "Creamy tomato and butter gravy with soft tandoori chicken pieces.",
+      "image": "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "7",
+      "name": "Dal Makhani",
+      "category": "Main Course",
+      "type": "Veg",
+      "price": 209,
+      "description": "Slow-cooked black lentils finished with fresh butter and cream.",
+      "image": "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "8",
+      "name": "Mango Lassi",
+      "category": "Drinks",
+      "type": "Veg",
+      "price": 99,
+      "description": "Chilled sweet yogurt drink blended with ripe Alphonso mangoes.",
+      "image": "https://images.unsplash.com/photo-1527661591475-527312dd65f5?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "9",
+      "name": "Gulab Jamun",
+      "category": "Desserts",
+      "type": "Veg",
+      "price": 119,
+      "description": "Soft warm sweet balls soaked in rose and cardamom sugar syrup.",
+      "image": "gulab-jamun.jpg"
+    }
+  ],
+  "cart": [],
+  "orders": [],
+  "reservations": [],
+  "messages": [
+    {
+      "name": "sarvesh",
+      "email": "sarvesh@gmail.com",
+      "message": "good to use",
+      "date": "12/30/2026, 9:48:36 AM",
+      "id": "vo0O6YBuB2A"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

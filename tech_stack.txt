@@ -1,0 +1,571 @@
+================================================================
+SMARTBITE - RESTAURANT TABLE RESERVATION & FOOD ORDERING SYSTEM
+TECH STACK LIST & EXPLANATION (BEGINNER REACT + db.json)
+================================================================
+
+Level        : Beginner Level
+Data Storage : db.json (via json-server)
+Color Theme  : Deep Emerald (#0f4c3a), Gold (#c4933f),
+               Warm Cream (#f7f6f2)
+App Flow     : Login / Sign Up (/)
+                 -> Home Page & Main Goal (/home)
+                 -> Menu / Cart / Reservation / My Orders / Contact
+
+
+----------------------------------------------------------------
+1. TECH STACK SUMMARY LIST
+----------------------------------------------------------------
+1. React 18 (Simple components, useState, useEffect, props)
+2. Vite 6 (Runs React locally and builds the project)
+3. React Router DOM v6 (Moves between pages without reload)
+4. CSS3 (Simple classic stylesheet with Flexbox & Grid)
+5. JavaScript Fetch API (GET, POST, PATCH, DELETE calls)
+6. db.json + json-server (Simple JSON file data storage)
+7. localStorage (Remembers only the logged-in user)
+8. Node.js & npm (Installed: Node v26.15.1, npm 11.21.3)
+
+
+----------------------------------------------------------------
+2. EXPLANATION OF EACH TECHNOLOGY (ONE BY ONE)
+----------------------------------------------------------------
+
+1) React 18
+   - Builds the UI using easy-to-read reusable functions called
+     components (Navbar, Footer, and 7 page components).
+   - Uses only 2 basic Hooks:
+     * useState  : Stores user, menu, cart, orders, reservations
+     * useEffect : Loads data from db.json when the app opens
+   - Data and functions are passed from App.jsx to pages using
+     simple props (no complex Context or Redux needed).
+
+2) Vite 6
+   - Starts the local React development server (npm run dev)
+     and compiles the app cleanly for production (npm run build).
+
+3) React Router DOM v6
+   - Connects all 7 pages:
+     * /            -> AuthPage (Login / Sign Up)
+     * /home        -> HomePage (Main Goal + choices)
+     * /menu        -> MenuPage (Search, categories, Add to Cart)
+     * /cart        -> CartPage (Qty, SMART10 coupon, GST, checkout)
+     * /reservation -> ReservationPage (Book & cancel tables)
+     * /orders      -> OrdersPage (Order list & status updates)
+     * /contact     -> ContactPage (Info & message form)
+   - Redirects to "/" automatically if the user is not logged in.
+
+4) CSS3 (src/index.css)
+   - Simple classic stylesheet using Flexbox, CSS Grid, basic
+     buttons, borders, and one mobile @media (max-width: 768px)
+     rule.
+   - Uses Emerald (#0f4c3a), Gold (#c4933f), and Warm Cream
+     (#f7f6f2).
+
+5) JavaScript Fetch API
+   - Connects React directly to db.json via http://localhost:3000:
+     * GET    -> Read menu, users, cart, orders, reservations
+     * POST   -> Add new user, cart item, order, booking, message
+     * PATCH  -> Update cart quantity or order status
+     * DELETE -> Remove cart item, order, or cancelled booking
+   - Stores the object returned by json-server on POST so every
+     PATCH and DELETE uses the exact real id inside db.json.
+
+6) db.json & json-server
+   - db.json is a plain JSON file storing:
+     users, menu, cart, orders, reservations, and messages.
+   - json-server runs it as a local API on http://localhost:3000.
+
+7) localStorage
+   - Only remembers the currently logged-in user (sb_user) so
+     refreshing the page does not log the user out.
+
+8) Node.js & npm
+   - Used to install packages and run both scripts in package.json.
+
+
+----------------------------------------------------------------
+3. PROJECT FOLDER STRUCTURE
+----------------------------------------------------------------
+SmartBite/
+  |-- db.json              (Data storage file)
+  |-- index.html           (HTML entry point)
+  |-- package.json         (Dependencies & run scripts)
+  |-- vite.config.js       (Vite config)
+  |-- tech_stack.txt       (This file)
+  |-- public/
+  |     |-- briyani.jpg      (Local Chicken Dum Biryani image)
+  |     |-- gulab-jamun.jpg  (Local Gulab Jamun image)
+  |-- src/
+        |-- main.jsx       (Starts React + BrowserRouter)
+        |-- App.jsx        (State, db.json fetch, routes)
+        |-- index.css      (Simple Emerald & Gold CSS)
+        |-- components/
+        |     |-- Navbar.jsx
+        |     |-- Footer.jsx
+        |-- pages/
+              |-- AuthPage.jsx
+              |-- HomePage.jsx
+              |-- MenuPage.jsx
+              |-- CartPage.jsx
+              |-- ReservationPage.jsx
+              |-- OrdersPage.jsx
+              |-- ContactPage.jsx
+
+
+----------------------------------------------------------------
+4. HOW TO RUN
+----------------------------------------------------------------
+Terminal 1 (Start db.json server):
+    npm run server
+
+Terminal 2 (Start React app):
+    npm run dev
+
+Open the URL printed by Vite (usually http://localhost:5173).
+
+Demo Login:
+    Email    : demo@smartbite.com
+    Password : 123456
+
+Coupon Code:
+    SMART10 (10% off)
+
+
+================================================================
+5. COMPLETE LINE-BY-LINE CODE EXPLANATION (EVERY FILE)
+================================================================
+
+Below is a line-by-line walkthrough of every source file in the
+SmartBite project, matching the exact current line numbers.
+
+
+----------------------------------------------------------------
+FILE 1: package.json (Lines 1-21)
+----------------------------------------------------------------
+Line 1  : {  -> Starts the JSON configuration object.
+Line 2  :   "name": "smartbite",  -> Project name.
+Line 3  :   "private": true,  -> Prevents accidental npm publish.
+Line 4  :   "version": "1.0.0",  -> Current project version.
+Line 5  :   "type": "module",  -> Enables ES import/export syntax.
+Line 6  :   "scripts": {  -> Starts terminal command shortcuts.
+Line 7  :     "dev": "vite",  -> Starts React dev server (npm run dev).
+Line 8  :     "build": "vite build",  -> Creates dist/ build.
+Line 9  :     "preview": "vite preview",  -> Previews dist/ build.
+Line 10 :     "server": "npx json-server --watch db.json --port 3000"
+              -> Starts db.json as a REST API on port 3000.
+Line 11 :   },  -> Ends scripts block.
+Line 12 :   "dependencies": {  -> Runtime packages used by the app.
+Line 13 :     "react": "^18.3.1",  -> Core React library.
+Line 14 :     "react-dom": "^18.3.1",  -> Renders React into the DOM.
+Line 15 :     "react-router-dom": "^6.28.0"  -> Page routing library.
+Line 16 :   },  -> Ends dependencies block.
+Line 17 :   "devDependencies": {  -> Development/build-only packages.
+Line 18 :     "@vitejs/plugin-react": "^4.3.4",  -> React JSX support.
+Line 19 :     "vite": "^6.0.0"  -> Fast dev server and bundler.
+Line 20 :   }  -> Ends devDependencies block.
+Line 21 : }  -> Ends package.json object.
+
+
+----------------------------------------------------------------
+FILE 2: vite.config.js (Lines 1-9)
+----------------------------------------------------------------
+Line 1  : import { defineConfig } from 'vite';
+            -> Helper for writing Vite config cleanly.
+Line 2  : import react from '@vitejs/plugin-react';
+            -> Loads Vite's React plugin for JSX compilation.
+Line 3  : (blank line)
+Line 4  : export default defineConfig({  -> Exports Vite settings.
+Line 5  :   plugins: [react()],  -> Enables React plugin.
+Line 6  :   server: {  -> Dev server configuration block.
+Line 7  :     port: 5173  -> Runs frontend on http://localhost:5173.
+Line 8  :   }  -> Ends server block.
+Line 9  : });  -> Ends defineConfig call.
+
+
+----------------------------------------------------------------
+FILE 3: index.html (Lines 1-12)
+----------------------------------------------------------------
+Line 1  : <!DOCTYPE html>  -> Declares HTML5 document.
+Line 2  : <html lang="en">  -> Root HTML tag, English language.
+Line 3  :   <head>  -> Starts metadata section.
+Line 4  :     <meta charset="UTF-8" />  -> Supports symbols like ₹.
+Line 5  :     <meta name="viewport" content="width=device-width,
+              initial-scale=1.0" />  -> Mobile responsive scaling.
+Line 6  :     <title>SmartBite - Restaurant App</title>  -> Tab title.
+Line 7  :   </head>  -> Ends metadata section.
+Line 8  :   <body>  -> Starts visible page body.
+Line 9  :     <div id="root"></div>  -> Empty container where React
+              mounts the entire app.
+Line 10 :     <script type="module" src="/src/main.jsx"></script>
+              -> Loads the React entry script as an ES module.
+Line 11 :   </body>  -> Ends body.
+Line 12 : </html>  -> Ends HTML document.
+
+
+----------------------------------------------------------------
+FILE 4: db.json (Lines 1-121)
+----------------------------------------------------------------
+Line 1      : {  -> Root JSON database object.
+Lines 2-24  : "users": [ ... ]  -> Registered user accounts array.
+Lines 3-9   : Demo user object (id "1", demo@smartbite.com / 123456).
+Lines 10-16 : Registered user "sarvesh" (server-generated id).
+Lines 17-23 : Registered user "asish" (server-generated id).
+Line 24     : ],  -> Ends users array.
+Lines 25-107: "menu": [ ... ]  -> 9 food menu items array.
+Lines 26-34 : Item 1 - Chicken Dum Biryani (₹299, briyani.jpg).
+Lines 35-43 : Item 2 - Paneer Tikka Biryani (₹249, Veg).
+Lines 44-52 : Item 3 - Mutton Biryani (₹389, Non-Veg).
+Lines 53-61 : Item 4 - Chicken 65 (₹219, Non-Veg).
+Lines 62-70 : Item 5 - Paneer Tikka (₹199, Veg).
+Lines 71-79 : Item 6 - Butter Chicken (₹289, Non-Veg).
+Lines 80-88 : Item 7 - Dal Makhani (₹209, Veg).
+Lines 89-97 : Item 8 - Mango Lassi (₹99, Veg).
+Lines 98-106: Item 9 - Gulab Jamun (₹119, Veg, gulab-jamun.jpg).
+Line 107    : ],  -> Ends menu array.
+Line 108    : "cart": [],  -> Currently added cart items (empty).
+Line 109    : "orders": [],  -> Placed food orders array (empty).
+Line 110    : "reservations": [],  -> Booked tables array (empty).
+Lines 111-119: "messages": [ ... ]  -> Contact form messages array
+               (currently holds 1 saved message from "sarvesh").
+Line 120    : "$schema": "./node_modules/json-server/schema.json"
+               -> Auto-added by json-server v1 for JSON validation.
+Line 121    : }  -> Ends root db.json object.
+
+
+----------------------------------------------------------------
+FILE 5: src/main.jsx (Lines 1-12)
+----------------------------------------------------------------
+Line 1  : import React from 'react';  -> Imports React.
+Line 2  : import ReactDOM from 'react-dom/client';  -> DOM renderer.
+Line 3  : import { BrowserRouter } from 'react-router-dom';
+            -> Enables URL-based page routing.
+Line 4  : import App from './App';  -> Imports root App component.
+Line 5  : import './index.css';  -> Loads global stylesheet.
+Line 6  : (blank line)
+Line 7  : // Start the React app inside #root
+Line 8  : ReactDOM.createRoot(document.getElementById('root')).render(
+            -> Attaches React to <div id="root"> in index.html.
+Line 9  :   <BrowserRouter>  -> Wraps app with router context.
+Line 10 :     <App />  -> Renders the main App component.
+Line 11 :   </BrowserRouter>  -> Closes router wrapper.
+Line 12 : );  -> Ends render call.
+
+
+----------------------------------------------------------------
+FILE 6: src/components/Navbar.jsx (Lines 1-32)
+----------------------------------------------------------------
+Line 1  : import { NavLink, useNavigate } from 'react-router-dom';
+            -> NavLink auto-adds "active" class; useNavigate redirects.
+Line 2  : (blank line)
+Line 3  : export default function Navbar({ user, cartCount, logoutUser }) {
+            -> Receives logged-in user, cart item count, logout fn.
+Line 4  :   const navigate = useNavigate();  -> Navigation helper.
+Line 5  : (blank line)
+Line 6  :   function handleLogout() {  -> Runs when Logout is clicked.
+Line 7  :     logoutUser();  -> Clears user state and localStorage.
+Line 8  :     navigate('/');  -> Redirects back to Login page.
+Line 9  :   }  -> Ends handleLogout.
+Line 10 : (blank line)
+Line 11 :   return (  -> Returns Navbar JSX.
+Line 12 :     <header className="navbar">  -> Emerald top bar.
+Line 13 :       <div className="nav-brand">SmartBite</div>  -> Logo text.
+Line 14 : (blank line)
+Line 15 :       <nav className="nav-links">  -> Navigation links group.
+Line 16 :         <NavLink to="/home">Home</NavLink>
+Line 17 :         <NavLink to="/menu">Menu</NavLink>
+Line 18 :         <NavLink to="/cart">Cart ({cartCount})</NavLink>
+                    -> Shows live total item count inside navbar.
+Line 19 :         <NavLink to="/reservation">Reservation</NavLink>
+Line 20 :         <NavLink to="/orders">My Orders</NavLink>
+Line 21 :         <NavLink to="/contact">Contact</NavLink>
+Line 22 :       </nav>  -> Ends nav links.
+Line 23 : (blank line)
+Line 24 :       <div className="nav-right">  -> Right-side user area.
+Line 25 :         <span className="nav-user">Hi, {user.name}</span>
+                    -> Greets currently logged-in user by name.
+Line 26 :         <button className="btn btn-gold btn-small"
+                    onClick={handleLogout}>  -> Gold Logout button.
+Line 27 :           Logout
+Line 28 :         </button>
+Line 29 :       </div>  -> Ends nav-right.
+Line 30 :     </header>  -> Ends navbar header.
+Line 31 :   );  -> Ends return.
+Line 32 : }  -> Ends Navbar component.
+
+
+----------------------------------------------------------------
+FILE 7: src/components/Footer.jsx (Lines 1-12)
+----------------------------------------------------------------
+Line 1  : export default function Footer({ connected }) {
+            -> Receives boolean indicating if db.json server is live.
+Line 2  :   return (
+Line 3  :     <footer className="footer">  -> Emerald bottom footer.
+Line 4  :       <p>© 2026 SmartBite | Restaurant Table Reservation &amp;
+                   Food Ordering</p>  -> Copyright text.
+Line 5  :       <p className="db-status">  -> Gold status line.
+Line 6  :         {connected  -> Ternary check on connection status.
+Line 7  :           ? 'Database Status: Connected to db.json
+               (http://localhost:3000)'  -> Shown when server runs.
+Line 8  :           : 'Database Status: Not connected (Run: npm run server)'}
+                      -> Shown when json-server is offline.
+Line 9  :       </p>
+Line 10 :     </footer>
+Line 11 :   );
+Line 12 : }  -> Ends Footer component.
+
+
+----------------------------------------------------------------
+FILE 8: src/App.jsx (Lines 1-336)
+----------------------------------------------------------------
+Lines 1-2   : Import useState, useEffect from React; Routes, Route,
+              Navigate from react-router-dom.
+Lines 3-11  : Import Navbar, Footer, and all 7 page components.
+Line 13-14  : API_URL = 'http://localhost:3000' (json-server endpoint).
+Line 16     : export default function App() {  -> Main root component.
+Lines 18-24 : State variables via useState:
+              - user (initialized from localStorage 'sb_user' or null)
+              - users, menu, cart, orders, reservations (arrays)
+              - connected (boolean for db.json server status)
+Lines 26-45 : useEffect(..., []) runs ONCE when the app opens:
+              - Fetches /menu with cache: 'no-store'.
+              - Checks menuRes.ok; if ok, fetches /users, /cart,
+                /orders, /reservations and sets connected = true.
+              - On catch, sets connected = false and alerts user to
+                run "npm run server".
+Lines 47-51 : loginUser(foundUser): sets user state + saves 'sb_user'
+              in localStorage so refresh stays logged in.
+Lines 53-57 : logoutUser(): clears user state + removes 'sb_user'.
+Lines 59-70 : signupUser(newUserData): POSTs new user to /users,
+              checks res.ok, reads server-returned savedUser (with
+              real db.json id), appends to users, and logs user in.
+Lines 72-104: addToCart(dish): wrapped in try/catch.
+              - Checks if dish.id already exists in cart (via itemId).
+              - If exists: PATCH /cart/:id with incremented qty.
+              - Else: POST /cart with { itemId, name, price, qty: 1 },
+                uses server-returned savedItem with real id.
+              - Alerts confirmation (or database error on catch).
+Lines 106-129: changeQty(cartId, change): wrapped in try/catch.
+              - Finds item by cartId; calculates newQty.
+              - If newQty <= 0: DELETE /cart/:id and filter out.
+              - Else: PATCH /cart/:id with newQty and update state.
+Lines 131-140: removeItem(cartId): DELETE /cart/:id and filter out.
+Lines 142-159: placeOrder(orderData): POST /orders, reads savedOrder,
+              loops through cart to DELETE each /cart/:id in db.json,
+              prepends savedOrder to orders, and resets cart to [].
+Lines 161-185: nextOrderStatus(order): advances status:
+              Confirmed -> Preparing -> Out for Delivery / Ready
+              -> Delivered / Completed; PATCH /orders/:id & updates.
+Lines 187-196: deleteOrder(orderId): DELETE /orders/:id & filters out.
+Lines 198-208: bookTable(bookingData): POST /reservations, checks
+              res.ok, prepends savedBooking to reservations, returns it.
+Lines 210-219: cancelBooking(bookingId): DELETE /reservations/:id
+              and filters it out of reservations.
+Lines 221-229: sendMessage(msgData): POST /messages, checks res.ok.
+Lines 231-235: Simple for-loop computing total cartCount for Navbar.
+Lines 237-335: JSX layout and React Router definitions:
+              - Line 240: Renders Navbar only when user is logged in.
+              - Line 244: Route "/" -> AuthPage (or redirects /home
+                          if already logged in).
+              - Lines 256-328: Protected routes (/home, /menu, /cart,
+                          /reservation, /orders, /contact). Each checks
+                          "user ? <Page .../> : <Navigate to='/' />".
+              - Line 329: Catch-all "*" redirects to "/".
+              - Line 333: Footer always rendered with connected prop.
+Line 336    : }  -> Ends App component.
+
+
+----------------------------------------------------------------
+FILE 9: src/pages/AuthPage.jsx (Lines 1-187)
+----------------------------------------------------------------
+Line 1      : Imports useState.
+Line 2      : Imports useNavigate for redirecting after login/signup.
+Line 4      : AuthPage receives { users, loginUser, signupUser }.
+Lines 5-7   : navigate helper, tab ('login' or 'signup'), error state.
+Lines 9-17  : Controlled input states for login & signup forms.
+Lines 19-44 : handleLogin(e):
+              - Calls e.preventDefault() to stop browser page reload.
+              - Cleans email (trim + lowercase) & checks regex pattern.
+              - Checks password is not blank/spaces.
+              - Searches users array for matching email & password.
+              - Shows error if not found; else loginUser + navigate('/home').
+Lines 46-84 : handleSignup(e):
+              - Trims name, phone, email.
+              - Validates: name >= 2 chars, phone matches /^[0-9]{10}$/,
+                email matches regex, password >= 6 chars, email not
+                already registered.
+              - Calls await signupUser(...) inside try/catch and
+                navigates to /home (or shows server error message).
+Lines 86-112: Header ("SmartBite") and Login / Sign Up toggle buttons.
+Lines 113-140: Login form (email, password, error message, submit
+               button, and demo login credentials box).
+Lines 141-183: Sign Up form (name, phone with maxLength="10", email,
+               password, error message, Create Account button).
+Lines 184-187: Closes containers and component.
+
+
+----------------------------------------------------------------
+FILE 10: src/pages/HomePage.jsx (Lines 1-82)
+----------------------------------------------------------------
+Line 1      : Imports Link for client-side navigation.
+Line 3      : HomePage receives user & 4 live count props.
+Lines 6-26  : Hero section:
+              - Greets logged-in user ("Welcome, {user.name}!").
+              - Displays "Main Goal of SmartBite" inside .goal-box.
+              - "Order Food" (/menu) and "Book a Table" (/reservation)
+                CTA buttons + /briyani.jpg image.
+Lines 29-47 : 4-column stats grid (Menu Items, Items in Cart,
+              Total Orders, Table Bookings).
+Lines 49-80 : "What Would You Like To Do?" section with 5 operation
+              cards linking to /menu, /cart, /reservation, /orders,
+              and /contact based on user choice.
+Lines 81-82 : Ends HomePage component.
+
+
+----------------------------------------------------------------
+FILE 11: src/pages/MenuPage.jsx (Lines 1-85)
+----------------------------------------------------------------
+Lines 1-2   : Imports useState and Link.
+Line 4      : MenuPage receives { menu, addToCart }.
+Lines 5-8   : Local state for search text, active category ('All'),
+              and fixed categories list.
+Lines 10-15 : filteredMenu filters menu items matching both selected
+              category and search substring (case-insensitive).
+Lines 17-21 : getImgSrc(img): returns full URL for http images or
+              prepends "/" for local images inside public/.
+Lines 23-48 : Page heading, search input, and category filter buttons
+              (clicking a button sets category and adds "active" class).
+Lines 50-78 : 3-column food grid:
+              - Shows "No food items found." when empty.
+              - Renders each dish card with image (onError fallback to
+                /briyani.jpg), Veg/Non-Veg badge, name, description,
+                ₹ price, and "Add to Cart" button calling addToCart(item).
+Lines 79-83 : Bottom button linking directly to /cart.
+Lines 84-85 : Ends MenuPage component.
+
+
+----------------------------------------------------------------
+FILE 12: src/pages/CartPage.jsx (Lines 1-189)
+----------------------------------------------------------------
+Lines 1-2   : Imports useState and Link.
+Line 4      : Receives user, cart, changeQty, removeItem, placeOrder.
+Lines 5-16  : State for coupon input/flag/message, checkout fields
+              (prefilled with user.name and user.phone), error, message.
+Lines 18-25 : Bill calculation:
+              - Loops through cart to sum price * qty = subtotal.
+              - discount = 10% of subtotal if SMART10 applied, else 0.
+              - gst = 5% of (subtotal - discount).
+              - total = subtotal - discount + gst.
+Lines 27-35 : applyCoupon(): accepts SMART10 (case-insensitive) and
+              shows success/invalid message.
+Lines 37-87 : handleOrder(e):
+              - Prevents reload; clears previous error/message.
+              - Validates: cart not empty, name >= 2 chars, phone
+                matches /^[0-9]{10}$/, address >= 5 chars (if Delivery).
+              - Builds orderData with random ORDxxxx orderId, items
+                summary, bill total, status 'Confirmed', and timestamp.
+              - Calls await placeOrder(orderData) inside try/catch,
+                resets coupon/address, and displays order confirmation.
+Lines 89-143: Left card: Cart items list with -, qty, +, X buttons,
+              SMART10 coupon box, bill summary, and "Add More Food".
+Lines 144-185: Right card: Customer checkout form (Name, Phone with
+               maxLength="10", Order Type, conditional Address textarea
+               for Delivery only, Payment Method, inline error, Place
+               Order button, and "Track Order" link after ordering).
+Lines 186-189: Closes grid, page, and component.
+
+
+----------------------------------------------------------------
+FILE 13: src/pages/ReservationPage.jsx (Lines 1-176)
+----------------------------------------------------------------
+Line 1      : Imports useState.
+Lines 3-10  : getTodayDate(): builds YYYY-MM-DD in local timezone
+              (avoids UTC date mismatch before 5:30 AM IST).
+Lines 12-20 : tableSeats object mapping each table option to its
+              exact seat capacity (2, 4, 6, or 8).
+Lines 22-33 : Component state prefilled with user's name/phone/email,
+              today's date, default slot '7:30 PM', 4 guests, Table 2.
+Lines 35-93 : handleBook(e):
+              - Validates: name >= 2 chars, phone /^[0-9]{10}$/, email
+                regex, date >= today (no past dates).
+              - Validates capacity: Number(guests) <= tableSeats[table].
+              - Prevents double booking for same date + time + table.
+              - Builds bookingData (RESxxxx) and calls await
+                bookTable(...) inside try/catch.
+Lines 95-150: Left card: Reservation form (Name, Phone maxLength="10",
+              Email, Date with min={today}, Time Slot dropdown, Guests
+              dropdown, Table dropdown, inline error, Confirm button,
+              and success message).
+Lines 151-173: Right card: My Reservations list showing all saved
+               bookings with "Confirmed" badge and "Cancel Booking"
+               button calling cancelBooking(r.id).
+Lines 174-176: Closes grid, page, and component.
+
+
+----------------------------------------------------------------
+FILE 14: src/pages/OrdersPage.jsx (Lines 1-49)
+----------------------------------------------------------------
+Line 1      : Imports Link.
+Line 3      : Receives { orders, nextOrderStatus, deleteOrder }.
+Lines 5-8   : Page title and subtitle.
+Lines 9-13  : Empty state card with "Go to Menu" button if no orders.
+Lines 14-42 : 2-column grid rendering each order card:
+              - isDone checks if status is Delivered or Completed.
+              - Shows status badge, Order ID (order.orderId || order.id),
+                name/phone, items list, type/payment, address, total, date.
+              - Shows "Next Status" button only if order is not done.
+              - Shows "Delete" button calling deleteOrder(order.id).
+Lines 44-46 : Bottom button linking back to /menu.
+Lines 47-49 : Ends OrdersPage component.
+
+
+----------------------------------------------------------------
+FILE 15: src/pages/ContactPage.jsx (Lines 1-87)
+----------------------------------------------------------------
+Line 1      : Imports useState.
+Line 3      : Receives { user, sendMessage }.
+Lines 4-8   : State prefilled with user.name and user.email, plus
+              message, error, and status text.
+Lines 10-44 : handleSubmit(e):
+              - Validates: name >= 2 chars, email matches regex,
+                message >= 5 chars.
+              - Calls await sendMessage(...) inside try/catch, clears
+                message box, and shows confirmation message.
+Lines 46-60 : Left card showing restaurant Address, Phone, Email,
+              and Opening Hours.
+Lines 61-84 : Right card with Contact form (Name, Email, Message
+              textarea, inline error, Send Message button, and status).
+Lines 85-87 : Closes grid, page, and component.
+
+
+----------------------------------------------------------------
+FILE 16: src/index.css (Lines 1-563)
+----------------------------------------------------------------
+Lines 1-7   : Header comment listing the 3 main colors:
+              Emerald (#0f4c3a), Gold (#c4933f), Warm Cream (#f7f6f2).
+Lines 9-13  : Universal reset (* { box-sizing, margin, padding }).
+Lines 15-20 : body font (Arial), warm cream background, ink text color.
+Lines 22-30 : .app flex column (min-height 100vh) and .main-content
+              flex: 1 so the footer always stays at the bottom.
+Lines 32-77 : Navbar styling (.navbar, .nav-brand, .nav-links,
+              active/hover gold underline, .nav-right, .nav-user).
+Lines 79-134: Reusable button styles (.btn, .btn-gold, .btn-outline,
+              .btn-danger, .btn-small, .btn-full).
+Lines 136-154: .page centered container (max-width 1100px), title,
+               and subtitle styling.
+Lines 156-174: .card white rounded box with gold heading underline.
+Lines 176-237: Login / Sign Up page styles (.auth-container, .auth-box,
+               .auth-header, .tab-row, .tab-btn, .demo-box).
+Lines 239-316: Home page styles (.hero, .goal-box, .hero-image,
+               .hero-buttons, .stats-grid, .stat-box, .grid-3, .grid-2).
+Lines 318-418: Menu styles (.menu-controls, .search-box, .cat-row,
+               .cat-btn, .food-card, .food-body, .badge, .badge-nonveg,
+               .badge-gold, .food-bottom, .price).
+Lines 420-436: Form label, input, select, textarea styling.
+Lines 438-477: Cart styles (.cart-row, .qty-row, .coupon-row,
+               .bill-box, .grand-total).
+Lines 479-504: .item-box (reservation cards), .action-row, .center-box.
+Lines 506-527: .msg-error (red), .msg-success (emerald), .empty-text.
+Lines 529-542: .footer (emerald background) and .db-status (gold text).
+Lines 544-563: Responsive @media (max-width: 768px) rule stacking
+               hero, grids, and stat boxes into 1 column on mobile.
+
+================================================================
